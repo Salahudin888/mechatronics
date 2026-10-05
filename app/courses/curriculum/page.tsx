@@ -1,131 +1,261 @@
 "use client";
 
-import { useState } from "react";
-import { curriculum } from "./data";
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import { curriculumCourses } from "@/app/data/curriculumData";
 
 const years = [1, 2, 3, 4, 5];
 
 export default function CurriculumPage() {
-    const [selectedYear, setSelectedYear] = useState(1);
-    const [selectedSemester, setSelectedSemester] = useState(1);
+  const [year, setYear] = useState(1);
+  const [semester, setSemester] = useState(1);
+  const [query, setQuery] = useState("");
 
-    return (
-        <main className="min-h-screen bg-slate-50 px-4 py-12">
-            <div className="mx-auto max-w-6xl">
+  const courses = useMemo(() => {
+    const search = query.trim().toLowerCase();
 
-                {/* Header */}
-                <div className="mb-10 text-center">
-                    <h1 className="text-4xl font-bold text-slate-900">
-                        Mechatronics Engineering Curriculum
-                    </h1>
+    return curriculumCourses.filter((course) => {
+      // When searching, search ALL years and ALL semesters
+     if (search) {
+  return course.title.toLowerCase().includes(search);
+}
 
-                    <p className="mt-3 text-slate-600">
-                        Explore courses by academic year and semester
-                    </p>
-                </div>
+      // When there is no search, use selected year and semester
+      return course.year === year && course.semester === semester;
+    });
+  }, [year, semester, query]);
 
-                {/* Year Selection */}
-                <div className="mb-8">
-                    <h2 className="mb-4 text-xl font-semibold text-slate-800">
-                        Academic Year
-                    </h2>
+  const semesterTotal = courses.reduce(
+    (sum, course) => sum + Number(course.ects || 0),
+    0
+  );
 
-                    <div className="flex flex-wrap gap-3">
-                        {years.map((year) => (
-                            <button
-                                key={year}
-                                onClick={() => {
-                                    setSelectedYear(year);
-                                    setSelectedSemester(1);
-                                }}
-                                className={`rounded-lg px-6 py-3 font-medium transition ${selectedYear === year
-                                        ? "bg-blue-600 text-white"
-                                        : "bg-white text-slate-700 shadow hover:bg-blue-50"
-                                    }`}
-                            >
-                                Year {year}
-                            </button>
-                        ))}
-                    </div>
-                </div>
+  const isSearching = query.trim().length > 0;
 
-                {/* Semester Selection */}
-                <div className="mb-8">
-                    <h2 className="mb-4 text-xl font-semibold text-slate-800">
-                        Semester
-                    </h2>
+  return (
+    <main className="min-h-screen bg-slate-50 text-slate-900">
 
-                    <div className="flex gap-3">
-                        {[1, 2].map((semester) => (
-                            <button
-                                key={semester}
-                                onClick={() => setSelectedSemester(semester)}
-                                className={`rounded-lg px-6 py-3 font-medium transition ${selectedSemester === semester
-                                        ? "bg-purple-600 text-white"
-                                        : "bg-white text-slate-700 shadow hover:bg-purple-50"
-                                    }`}
-                            >
-                                Semester {semester}
-                            </button>
-                        ))}
-                    </div>
-                </div>
+      {/* HERO */}
+      <section className="relative overflow-hidden border-b border-slate-200 bg-white">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(6,182,212,.10),transparent_35%),radial-gradient(circle_at_80%_30%,rgba(59,130,246,.08),transparent_35%)]" />
 
-                {/* Selected Information */}
-                <div className="rounded-2xl bg-white p-6 shadow-lg">
-                    <h2 className="mb-2 text-2xl font-bold text-slate-900">
-                        Year {selectedYear} — Semester {selectedSemester}
-                    </h2>
+        <div className="relative mx-auto max-w-7xl px-6 py-20 lg:px-8">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-cyan-600">
+            Academic Curriculum
+          </p>
 
-                    <p className="text-slate-500">
-                        Courses for this semester will appear here.
-                    </p>
-                    
-                    <div className="mt-6 overflow-x-auto">
-                        <table className="w-full min-w-[700px] border-collapse">
-                            <thead>
-                                <tr className="border-b bg-slate-100 text-left">
-                                    <th className="p-4">Course Code</th>
-                                    <th className="p-4">Course Title</th>
-                                    <th className="p-4">Credit</th>
-                                    <th className="p-4">ECTS</th>
-                                    <th className="p-4">Prerequisite</th>
-                                </tr>
-                            </thead>
+          <h1 className="max-w-4xl text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">
+            Mechatronics Engineering Curriculum Explorer
+          </h1>
 
-                            <tbody>
-                                {curriculum[selectedYear][selectedSemester].map((course) => (
-                                    <tr
-                                        key={course.code}
-                                        className="border-b hover:bg-slate-50"
-                                    >
-                                        <td className="p-4 font-medium text-blue-600">
-                                            {course.code}
-                                        </td>
+          <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">
+            Explore the five-year, ten-semester B.Sc. curriculum by academic
+            year and semester. Select a course to view the detailed course
+            information available in the department curriculum document.
+          </p>
 
-                                        <td className="p-4 text-slate-700">
-                                            {course.title}
-                                        </td>
+          <div className="mt-8 flex flex-wrap gap-3 text-sm">
+            <span className="rounded-full border border-cyan-200 bg-cyan-50 px-4 py-2 text-cyan-700">
+              5 Academic Years
+            </span>
 
-                                        <td className="p-4 text-slate-700">
-                                            {course.credit}
-                                        </td>
+            <span className="rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-blue-700">
+              10 Semesters
+            </span>
 
-                                        <td className="p-4 text-slate-700">
-                                            {course.ects ?? "-"}
-                                        </td>
+            <span className="rounded-full border border-purple-200 bg-purple-50 px-4 py-2 text-purple-700">
+              Course details from curriculum source
+            </span>
+          </div>
+        </div>
+      </section>
 
-                                        <td className="p-4 text-slate-500">
-                                            {course.prerequisite}
-                                        </td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+      {/* MAIN CONTENT */}
+      <section className="mx-auto max-w-7xl px-6 py-10 lg:px-8">
 
+        {/* SEARCH + SEMESTER */}
+        <div className="mb-8 rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-200/50">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+
+            {/* SEARCH */}
+            <div className="flex-1">
+              <label className="mb-2 block text-sm font-medium text-slate-700">
+                Search all courses
+              </label>
+
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search any course across all years and semesters..."
+                className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-cyan-400 focus:bg-white focus:ring-2 focus:ring-cyan-400/10"
+              />
+
+              {isSearching && (
+                <p className="mt-2 text-xs text-cyan-600">
+                  Searching all 5 years and all 10 semesters
+                </p>
+              )}
             </div>
-        </main>
-    );
+
+            {/* SEMESTER */}
+            {!isSearching && (
+              <div>
+                <p className="mb-2 text-sm font-medium text-slate-700">
+                  Semester
+                </p>
+
+                <div className="flex rounded-2xl border border-slate-200 bg-slate-100 p-1">
+                  {[1, 2].map((value) => (
+                    <button
+                      key={value}
+                      onClick={() => setSemester(value)}
+                      className={`rounded-xl px-5 py-2.5 text-sm font-semibold transition ${
+                        semester === value
+                          ? "bg-cyan-500 text-white shadow-md shadow-cyan-500/20"
+                          : "text-slate-600 hover:bg-white hover:text-slate-900"
+                      }`}
+                    >
+                      Semester {value}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* YEAR BUTTONS */}
+        {!isSearching && (
+          <div className="mb-8 flex flex-wrap gap-3">
+            {years.map((value) => (
+              <button
+                key={value}
+                onClick={() => setYear(value)}
+                className={`rounded-2xl border px-5 py-3 text-sm font-bold transition ${
+                  year === value
+                    ? "border-cyan-500 bg-cyan-500 text-white shadow-lg shadow-cyan-500/20"
+                    : "border-slate-200 bg-white text-slate-600 shadow-sm hover:border-cyan-300 hover:bg-cyan-50 hover:text-cyan-700"
+                }`}
+              >
+                Year {value}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* COURSE HEADER */}
+        <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-sm uppercase tracking-[0.2em] text-cyan-600">
+              {isSearching
+                ? "Search Results · All Years & Semesters"
+                : `Year ${year} · Semester ${semester}`}
+            </p>
+
+            <h2 className="mt-1 text-2xl font-bold text-slate-900">
+              {isSearching ? "Search Results" : "Courses"}
+            </h2>
+          </div>
+
+          <p className="text-sm text-slate-500">
+            {courses.length} course
+            {courses.length === 1 ? "" : "s"}
+            {isSearching ? "" : ` · ${semesterTotal} ECTS shown`}
+          </p>
+        </div>
+
+        {/* COURSES - LIST VIEW */}
+        {courses.length === 0 ? (
+          <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center text-slate-500 shadow-sm">
+            No courses match your search.
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {courses.map((course, index) => (
+              <Link
+                key={course.slug}
+                href={`/courses/curriculum/${course.slug}`}
+                className="group block rounded-2xl border border-slate-200 bg-white p-5 shadow-md shadow-slate-200/40 transition duration-300 hover:-translate-y-0.5 hover:border-cyan-300 hover:shadow-xl hover:shadow-cyan-100"
+              >
+                <div className="flex flex-col gap-5 lg:flex-row lg:items-center">
+
+                  {/* NUMBER */}
+                  <div className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-sm font-bold text-slate-500 sm:flex">
+                    {String(index + 1).padStart(2, "0")}
+                  </div>
+
+                  {/* COURSE CODE */}
+                  <div className="shrink-0 lg:w-36">
+                    <span className="inline-flex rounded-full border border-cyan-200 bg-cyan-50 px-3 py-1.5 text-xs font-bold text-cyan-700">
+                      {course.code}
+                    </span>
+                  </div>
+
+                  {/* COURSE TITLE */}
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-lg font-bold text-slate-900 transition group-hover:text-cyan-600">
+                      {course.title}
+                    </h3>
+
+                    {course.category && (
+                      <p className="mt-1 text-sm text-slate-500">
+                        {course.category}
+                      </p>
+                    )}
+
+                    {/* SHOW YEAR + SEMESTER DURING SEARCH */}
+                    {isSearching && (
+                      <p className="mt-2 text-xs font-medium text-cyan-600">
+                        Year {course.year} · Semester {course.semester}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* CREDIT */}
+                  <div className="flex items-center gap-3 lg:w-32">
+                    <div className="rounded-xl bg-slate-50 px-4 py-2">
+                      <span className="block text-xs text-slate-400">
+                        Credit
+                      </span>
+
+                      <strong className="text-sm text-slate-800">
+                        {course.credit}
+                      </strong>
+                    </div>
+                  </div>
+
+                  {/* ECTS */}
+                  <div className="lg:w-24">
+                    <span className="block text-xs text-slate-400">
+                      ECTS
+                    </span>
+
+                    <strong className="text-sm text-slate-800">
+                      {course.ects}
+                    </strong>
+                  </div>
+
+                  {/* CONTACT HOURS */}
+                  <div className="lg:w-32">
+                    <span className="block text-xs text-slate-400">
+                      Contact hrs
+                    </span>
+
+                    <strong className="text-sm text-slate-800">
+                      {course.hours}
+                    </strong>
+                  </div>
+
+                  {/* ARROW */}
+                  <div className="shrink-0 text-xl font-semibold text-cyan-500 transition-transform duration-300 group-hover:translate-x-1">
+                    →
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
+      </section>
+    </main>
+  );
 }

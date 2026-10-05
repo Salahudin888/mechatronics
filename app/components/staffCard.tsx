@@ -10,15 +10,15 @@ export default function StaffCard({ member }: StaffCardProps) {
     <div className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
 
       {/* Image */}
-      <div className="relative h-80 w-full overflow-hidden bg-gray-100">
-        <Image
-          src={member.image}
-          alt={member.name}
-          fill
-          className="object-contain object-center transition-transform duration-500 group-hover:scale-105"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-        />
-      </div>
+     <div className="relative mx-auto mt-6 h-48 w-48 overflow-hidden rounded-full bg-gray-100">
+  <Image
+    src={member.image}
+    alt={member.name}
+    fill
+    className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+    sizes="160px"
+  />
+</div>
 
       {/* Information */}
       <div className="p-6">
