@@ -118,11 +118,11 @@ export default function Navbar() {
                     {/* Contact */}
                     <li>
                         <Link
-                            href="/contact"
+                            href="/news"
                             onClick={closeMenus}
                             className="text-sm text-slate-300 transition hover:text-blue-400"
                         >
-                            Contact
+                            News
                         </Link>
                     </li>
 
@@ -247,11 +247,11 @@ export default function Navbar() {
 
                         {/* Mobile Contact */}
                         <Link
-                            href="/contact"
+                            href="/news"
                             onClick={closeMenus}
                             className="rounded-lg px-4 py-3 text-sm text-slate-200 transition hover:bg-white/5 hover:text-blue-400"
                         >
-                            Contact
+                            News
                         </Link>
 
 

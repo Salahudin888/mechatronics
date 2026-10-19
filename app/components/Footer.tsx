@@ -37,7 +37,7 @@ export default function Footer() {
                             </li>
 
                             <li>
-                                <a href="/projects" className="hover:text-blue-400">
+                                <a href="/project" className="hover:text-blue-400">
                                     Projects
                                 </a>
                             </li>
