@@ -106,19 +106,14 @@ export default function ProjectsPage() {
                                             {/* Buttons */}
                                             <div className="flex gap-3">
 
-                                                <Link
-                                                    href={`/projects/${project.id}`}
-                                                    className="flex-1 rounded-lg bg-blue-600 px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-blue-700"
-                                                >
-                                                    View Project
-                                                </Link>
+        
 
                                                 <a
                                                     href={project.zipFile}
                                                     download
-                                                    className="rounded-lg border border-slate-300 px-4 py-2.5 text-center text-sm font-semibold text-slate-700 transition hover:bg-slate-100"
+                                                    className="flex-1 rounded-lg bg-blue-600 px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-blue-700"
                                                 >
-                                                    ZIP
+                                                    Download
                                                 </a>
 
                                             </div>
