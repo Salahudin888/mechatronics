@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { staff } from "../data/staff";
 import { StaffMember } from "../data/staff";
 
@@ -9,17 +8,14 @@ export const metadata: Metadata = {
     "Meet the academic and technical staff of the Mechatronics Engineering Department at Wollo University – KIOT.",
 };
 
-/* ─── Placeholder avatar (shown when image missing) ── */
-function AvatarPlaceholder({ name }: { name: string }) {
-  const initials = name
-    .split(" ")
-    .map((n) => n[0])
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
+/* ─── Staff avatar ─────────────────────────────────────── */
+function AvatarPlaceholder() {
   return (
-    <div className="flex h-full w-full items-center justify-center rounded-full bg-gradient-to-br from-cyan-500/20 to-blue-600/20 text-3xl font-bold text-cyan-300">
-      {initials}
+    <div className="flex h-full w-full items-center justify-center rounded-full bg-gradient-to-br from-slate-700 to-slate-800 text-slate-300">
+      <svg viewBox="0 0 24 24" fill="none" className="h-14 w-14" aria-hidden="true">
+        <circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="1.6" />
+        <path d="M4.5 21a7.5 7.5 0 0 1 15 0" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
     </div>
   );
 }
@@ -48,13 +44,7 @@ function StaffCard({ member }: { member: StaffMember }) {
           {/* Glow ring */}
           <div className={`absolute -inset-1 rounded-full blur-sm transition duration-500 group-hover:blur-md ${isPositionHead ? "bg-gradient-to-br from-cyan-400/40 to-blue-500/40" : "bg-gradient-to-br from-cyan-400/15 to-blue-500/15"}`} />
           <div className="relative h-full w-full overflow-hidden rounded-full border-2 border-cyan-300/20">
-            <Image
-              src={member.image}
-              alt={member.name}
-              fill
-              className="object-cover object-center transition-transform duration-500 group-hover:scale-110"
-              sizes="112px"
-            />
+            <AvatarPlaceholder />
           </div>
           {/* Online indicator for head */}
           {isPositionHead && (

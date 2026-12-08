@@ -15,8 +15,7 @@ export type StaffMember = {
     ya.jpg  → Yasin Mohammed
     se.jpg  → Selehadin Murad
 
-  Staff members without a dedicated photo use the closest
-  available image as a placeholder until real photos are added.
+  Staff members without a dedicated photo use an icon placeholder.
 */
 export const staff: StaffMember[] = [
   {
@@ -26,7 +25,7 @@ export const staff: StaffMember[] = [
     specialization: "Mechatronics Engineering",
     email: "teacher1@wku.edu.et",
     phone: "+251 9XX XXX XXX",
-    image: "/staff/h.jpg", // placeholder — replace when photo is available
+    image: "",
   },
   {
     id: 2,
@@ -35,7 +34,7 @@ export const staff: StaffMember[] = [
     specialization: "Mechatronics Engineering",
     email: "teacher3@wku.edu.et",
     phone: "+251 9XX XXX XXX",
-    image: "/staff/t.jpg", // placeholder — replace when photo is available
+    image: "",
   },
   {
     id: 3,
@@ -53,7 +52,7 @@ export const staff: StaffMember[] = [
     specialization: "Mechatronics Engineering",
     email: "teacher5@wku.edu.et",
     phone: "+251 9XX XXX XXX",
-    image: "/staff/y.jpg", // placeholder — replace when photo is available
+    image: "",
   },
   {
     id: 5,
@@ -71,7 +70,7 @@ export const staff: StaffMember[] = [
     specialization: "Mechatronics Engineering",
     email: "fantahun@wku.edu.et",
     phone: "+251 9XX XXX XXX",
-    image: "/staff/h.jpg", // placeholder — replace when photo is available
+    image: "",
   },
   {
     id: 7,
@@ -89,7 +88,7 @@ export const staff: StaffMember[] = [
     specialization: "Mechatronics Engineering",
     email: "kalkidan@wku.edu.et",
     phone: "+251 9XX XXX XXX",
-    image: "/staff/t.jpg", // placeholder — replace when photo is available
+    image: "",
   },
   {
     id: 9,

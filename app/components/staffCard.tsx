@@ -5,16 +5,13 @@ type StaffCardProps = {
   member: StaffMember;
 };
 
-function AvatarPlaceholder({ name }: { name: string }) {
-  const initials = name
-    .split(" ")
-    .map((n) => n[0])
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
+function AvatarPlaceholder() {
   return (
-    <div className="flex h-full w-full items-center justify-center rounded-full bg-gradient-to-br from-cyan-500/20 to-blue-600/20 text-3xl font-bold text-cyan-300">
-      {initials}
+    <div className="flex h-full w-full items-center justify-center rounded-full bg-gradient-to-br from-slate-700 to-slate-800 text-slate-300">
+      <svg viewBox="0 0 24 24" fill="none" className="h-14 w-14" aria-hidden="true">
+        <circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="1.6" />
+        <path d="M4.5 21a7.5 7.5 0 0 1 15 0" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
     </div>
   );
 }
@@ -34,13 +31,17 @@ export default function StaffCard({ member }: StaffCardProps) {
       <div className="relative mx-auto mt-6 h-28 w-28">
         <div className={`absolute -inset-1 rounded-full blur transition duration-500 group-hover:blur-md ${isHead ? "bg-gradient-to-br from-cyan-400/35 to-blue-500/35" : "bg-gradient-to-br from-cyan-400/10 to-blue-500/10"}`} />
         <div className="relative h-full w-full overflow-hidden rounded-full border-2 border-cyan-300/20 bg-slate-800">
-          <Image
-            src={member.image}
-            alt={member.name}
-            fill
-            className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
-            sizes="112px"
-          />
+          {member.image ? (
+            <Image
+              src={member.image}
+              alt={member.name}
+              fill
+              className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+              sizes="112px"
+            />
+          ) : (
+            <AvatarPlaceholder />
+          )}
         </div>
       </div>
 
