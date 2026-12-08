@@ -33,18 +33,18 @@ export default function CurriculumPage() {
   const isSearching = query.trim().length > 0;
 
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900">
+    <main className="academic-page min-h-screen text-slate-900">
 
       {/* HERO */}
       <section className="relative overflow-hidden border-b border-slate-200 bg-white">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(6,182,212,.10),transparent_35%),radial-gradient(circle_at_80%_30%,rgba(59,130,246,.08),transparent_35%)]" />
 
-        <div className="relative mx-auto max-w-7xl px-6 py-20 lg:px-8">
+        <div className="wide-container-7xl relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-cyan-600">
             Academic Curriculum
           </p>
 
-          <h1 className="max-w-4xl text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">
+          <h1 className="max-w-4xl text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
             Mechatronics Engineering Curriculum Explorer
           </h1>
 
@@ -71,7 +71,7 @@ export default function CurriculumPage() {
       </section>
 
       {/* MAIN CONTENT */}
-      <section className="mx-auto max-w-7xl px-6 py-10 lg:px-8">
+      <section className="wide-container-7xl mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
 
         {/* SEARCH + SEMESTER */}
         <div className="mb-8 rounded-3xl border border-slate-200 bg-white p-5 shadow-xl shadow-slate-200/50">
@@ -177,7 +177,7 @@ export default function CurriculumPage() {
                 href={`/courses/curriculum/${course.slug}`}
                 className="group block rounded-2xl border border-slate-200 bg-white p-5 shadow-md shadow-slate-200/40 transition duration-300 hover:-translate-y-0.5 hover:border-cyan-300 hover:shadow-xl hover:shadow-cyan-100"
               >
-                <div className="flex flex-col gap-5 lg:flex-row lg:items-center">
+                <div className="flex flex-col gap-4 xl:flex-row xl:items-center">
 
                   {/* NUMBER */}
                   <div className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-sm font-bold text-slate-500 sm:flex">
@@ -185,7 +185,7 @@ export default function CurriculumPage() {
                   </div>
 
                   {/* COURSE CODE */}
-                  <div className="shrink-0 lg:w-36">
+                  <div className="shrink-0 xl:w-36">
                     <span className="inline-flex rounded-full border border-cyan-200 bg-cyan-50 px-3 py-1.5 text-xs font-bold text-cyan-700">
                       {course.code}
                     </span>
@@ -212,7 +212,7 @@ export default function CurriculumPage() {
                   </div>
 
                   {/* CREDIT */}
-                  <div className="flex items-center gap-3 lg:w-32">
+                  <div className="flex items-center gap-3 xl:w-32">
                     <div className="rounded-xl bg-slate-50 px-4 py-2">
                       <span className="block text-xs text-slate-400">
                         Credit
@@ -225,7 +225,7 @@ export default function CurriculumPage() {
                   </div>
 
                   {/* ECTS */}
-                  <div className="lg:w-24">
+                  <div className="xl:w-24">
                     <span className="block text-xs text-slate-400">
                       ECTS
                     </span>
@@ -236,7 +236,7 @@ export default function CurriculumPage() {
                   </div>
 
                   {/* CONTACT HOURS */}
-                  <div className="lg:w-32">
+                  <div className="xl:w-32">
                     <span className="block text-xs text-slate-400">
                       Contact hrs
                     </span>

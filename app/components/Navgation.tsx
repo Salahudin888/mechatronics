@@ -1,272 +1,335 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
+
+/* ─── Nav link definitions ─────────────────────────────── */
+const NAV_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "Courses", href: "/courses" },
+  { label: "Projects", href: "/project" },
+  { label: "Staff", href: "/staff" },
+  { label: "News", href: "/news" },
+];
+
+const ABOUT_LINKS = [
+  { label: "About Mechatronics", href: "/About" },
+  { label: "About the Program", href: "/About/program" },
+  { label: "Program Objectives", href: "/About/objective" },
+];
+
+/* ─── SVG Icons ─────────────────────────────────────────── */
+function GearIcon() {
+  return (
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="text-cyan-400"
+      aria-hidden="true"
+    >
+      <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+    </svg>
+  );
+}
+
+function ChevronDown({ open }: { open: boolean }) {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+      aria-hidden="true"
+    >
+      <polyline points="6 9 12 15 18 9" />
+    </svg>
+  );
+}
 
 export default function Navbar() {
-    const [aboutOpen, setAboutOpen] = useState(false);
-    const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileAboutOpen, setMobileAboutOpen] = useState(false);
+  const dropdownRef = useRef<HTMLLIElement>(null);
 
-    const closeMenus = () => {
+  /* Scroll-aware background */
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  /* Close dropdown on outside click */
+  useEffect(() => {
+    function handleClick(e: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
         setAboutOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClick);
+    return () => document.removeEventListener("mousedown", handleClick);
+  }, []);
+
+  /* Close mobile menu on route change */
+  useEffect(() => {
+    setMobileOpen(false);
+    setAboutOpen(false);
+    setMobileAboutOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setAboutOpen(false);
+        setMobileAboutOpen(false);
         setMobileOpen(false);
+      }
     };
 
-    return (
-        <nav className="relative z-50 border-b border-white/10 bg-slate-950/90 text-white backdrop-blur-xl md:sticky md:top-0">
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, []);
 
-            <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+  /* Active link helper */
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
 
-                {/* ================= LOGO ================= */}
-                <Link
-                    href="/"
-                    onClick={closeMenus}
-                    className="text-xl font-bold tracking-tight"
-                >
-                    
-                    <span className="text-blue-400">
-                        MECHATRONICS
-                    </span>
+  const isAboutActive = pathname.startsWith("/About");
 
-                    <p className="text-xs font-normal text-slate-400">
-                        Kiot-Kombolcha Institute of Technology
-                    </p>
-                </Link>
+  return (
+    <nav
+      aria-label="Main navigation"
+      className={`sticky top-0 z-50 w-full border-b transition-all duration-300 ${
+        scrolled
+          ? "border-cyan-300/10 bg-[#020817]/95 shadow-lg shadow-black/30 backdrop-blur-xl"
+          : "border-white/5 bg-[#020817]/80 backdrop-blur-md"
+      }`}
+    >
+      <div className="wide-site-nav mx-auto flex w-full max-w-screen-2xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
 
+        {/* ─── Logo ───────────────────────────────────────── */}
+        <Link href="/" className="group flex min-w-0 items-center gap-2.5" aria-label="Mechatronics Engineering, Wollo University home">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-300/20 bg-cyan-400/10 transition duration-300 group-hover:border-cyan-400/50 group-hover:bg-cyan-400/15">
+            <GearIcon />
+          </div>
+          <div className="leading-none">
+            <span className="block text-sm font-bold tracking-tight text-white">
+              MECHATRONICS
+            </span>
+            <span className="block text-[10px] font-normal text-slate-400">
+              Kiot · Wollo University
+            </span>
+          </div>
+        </Link>
 
-                {/* ================= DESKTOP NAVIGATION ================= */}
-                <ul className="hidden items-center gap-8 md:flex">
+        {/* ─── Desktop Nav ────────────────────────────────── */}
+        <ul className="hidden items-center gap-0.5 xl:flex 2xl:flex-1 2xl:justify-center 2xl:gap-2">
 
-                    {/* Home */}
-                    <li>
-                        <Link
-                            href="/"
-                            onClick={closeMenus}
-                            className="text-sm text-white transition hover:text-blue-400"
-                        >
-                            Home
-                        </Link>
-                    </li>
+          {/* Home */}
+          {NAV_LINKS.slice(0, 1).map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                className={`rounded-lg px-3 py-2 text-sm font-medium transition duration-200 ${
+                  isActive(link.href)
+                    ? "bg-cyan-400/10 text-cyan-300"
+                    : "text-slate-300 hover:bg-white/5 hover:text-white"
+                }`}
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
 
+          {/* About dropdown */}
+          <li ref={dropdownRef} className="relative">
+            <button
+              type="button"
+              onClick={() => setAboutOpen((p) => !p)}
+              className={`flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium transition duration-200 ${
+                isAboutActive
+                  ? "bg-cyan-400/10 text-cyan-300"
+                  : "text-slate-300 hover:bg-white/5 hover:text-white"
+              }`}
+              aria-haspopup="true"
+              aria-expanded={aboutOpen}
+              aria-controls="desktop-about-menu"
+            >
+              About
+              <ChevronDown open={aboutOpen} />
+            </button>
 
-                    {/* ================= DESKTOP ABOUT ================= */}
-                    <li className="group relative flex items-center gap-1">
+            {/* Dropdown panel */}
+            <div
+              id="desktop-about-menu"
+              className={`absolute left-0 top-full z-[100] mt-2 w-56 transition-all duration-200 ${
+                aboutOpen
+                  ? "pointer-events-auto visible translate-y-0 opacity-100"
+                  : "pointer-events-none invisible -translate-y-2 opacity-0"
+              }`}
+            >
+              <div className="overflow-hidden rounded-xl border border-white/10 bg-slate-900/95 p-1.5 shadow-2xl backdrop-blur-xl">
+                {ABOUT_LINKS.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={`block rounded-lg px-4 py-2.5 text-sm transition duration-150 ${
+                      pathname === link.href
+                        ? "bg-cyan-400/15 text-cyan-300"
+                        : "text-slate-300 hover:bg-white/5 hover:text-white"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </li>
 
-                        <Link
-                            href="/About"
-                            onClick={closeMenus}
-                            className="text-sm text-slate-300 transition hover:text-blue-400"
-                        >
-                            About
-                        </Link>
+          {/* Rest of nav links */}
+          {NAV_LINKS.slice(1).map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                className={`rounded-lg px-3 py-2 text-sm font-medium transition duration-200 ${
+                  isActive(link.href)
+                    ? "bg-cyan-400/10 text-cyan-300"
+                    : "text-slate-300 hover:bg-white/5 hover:text-white"
+                }`}
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
 
-                        <span className="flex h-6 w-6 items-center justify-center text-[10px] text-slate-400 transition group-hover:text-blue-400">
-                            ▼
-                        </span>
+        {/* ─── Desktop CTA ────────────────────────────────── */}
+        <Link
+          href="/contact"
+          className="btn-primary hidden shrink-0 px-4 py-2.5 text-sm xl:inline-flex"
+        >
+          Student Portal
+        </Link>
 
+        {/* ─── Mobile Hamburger ───────────────────────────── */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen((p) => !p)}
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/10 text-slate-200 transition hover:bg-white/10 focus-visible:outline-offset-2 xl:hidden"
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-navigation"
+        >
+          {mobileOpen ? (
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          ) : (
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          )}
+        </button>
+      </div>
 
-                        {/* Desktop Dropdown */}
-                        <div className="invisible absolute left-0 top-full z-[100] w-56 pt-2 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100">
+      {/* ─── Mobile Menu ────────────────────────────────────── */}
+      <div
+        id="mobile-navigation"
+        aria-hidden={!mobileOpen}
+        className={`overflow-y-auto border-t border-white/5 bg-[#020817]/98 transition-all duration-300 xl:hidden ${
+          mobileOpen ? "visible max-h-[min(80vh,42rem)] opacity-100" : "invisible pointer-events-none max-h-0 opacity-0"
+        }`}
+      >
+        <div className="mx-auto flex max-w-screen-2xl flex-col gap-1 px-4 py-4 sm:px-6 lg:px-8">
 
-                            <div className="rounded-xl border border-white/10 bg-slate-900/95 p-2 shadow-2xl backdrop-blur-xl">
+          {/* Mobile Home */}
+          <Link
+            href="/"
+            className={`rounded-lg px-4 py-3 text-sm font-medium transition ${
+              pathname === "/" ? "bg-cyan-400/10 text-cyan-300" : "text-slate-200 hover:bg-white/5 hover:text-white"
+            }`}
+          >
+            Home
+          </Link>
 
-                                <Link
-                                    href="/About/program"
-                                    className="block rounded-lg px-4 py-3 text-sm text-slate-300 transition hover:bg-white/5 hover:text-blue-400"
-                                >
-                                    About the Program
-                                </Link>
-
-                                <Link
-                                    href="/About/objective"
-                                    className="block rounded-lg px-4 py-3 text-sm text-slate-300 transition hover:bg-white/5 hover:text-blue-400"
-                                >
-                                    Program Objectives
-                                </Link>
-
-                            </div>
-
-                        </div>
-
-                    </li>
-
-
-                    {/* Courses */}
-                    <li>
-                        <Link
-                            href="/courses"
-                            onClick={closeMenus}
-                            className="text-sm text-slate-300 transition hover:text-blue-400"
-                        >
-                            Courses
-                        </Link>
-                    </li>
-
-
-                    {/* Projects */}
-                    <li>
-                        <Link
-                            href="/project"
-                            onClick={closeMenus}
-                            className="text-sm text-slate-300 transition hover:text-blue-400"
-                        >
-                            Projects
-                        </Link>
-                    </li>
-
-
-                    {/* Contact */}
-                    <li>
-                        <Link
-                            href="/news"
-                            onClick={closeMenus}
-                            className="text-sm text-slate-300 transition hover:text-blue-400"
-                        >
-                            News
-                        </Link>
-                    </li>
-
-                </ul>
-
-
-                {/* ================= DESKTOP STUDENT PORTAL ================= */}
-                <button
-                    className="hidden rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold transition hover:bg-blue-500 md:block"
-                >
-                    Student Portal
-                </button>
-
-
-                {/* ================= MOBILE HAMBURGER ================= */}
-                <button
-                    type="button"
-                    onClick={() => {
-                        setMobileOpen((prev) => !prev);
-                        setAboutOpen(false);
-                    }}
-                    className="rounded-lg border border-white/10 px-3 py-2 text-xl text-slate-200 transition hover:bg-white/10 md:hidden"
-                    aria-label="Toggle mobile menu"
-                    aria-expanded={mobileOpen}
-                >
-                    {mobileOpen ? "✕" : "☰"}
-                </button>
-
+          {/* Mobile About accordion */}
+          <div>
+            <div className="flex items-center">
+              <Link
+                href="/About"
+                className={`flex-1 rounded-l-lg px-4 py-3 text-sm font-medium transition ${
+                  isAboutActive ? "text-cyan-300" : "text-slate-200 hover:text-white"
+                }`}
+              >
+                About
+              </Link>
+              <button
+                type="button"
+                onClick={() => setMobileAboutOpen((p) => !p)}
+                className="rounded-r-lg px-4 py-3 text-slate-400 transition hover:text-white"
+                aria-label="Toggle About submenu"
+                aria-expanded={mobileAboutOpen}
+              >
+                <ChevronDown open={mobileAboutOpen} />
+              </button>
             </div>
 
-
-            {/* ================= MOBILE NAVIGATION ================= */}
-            {mobileOpen && (
-                <div className="border-t border-white/10 bg-slate-950/95 px-6 py-4 backdrop-blur-xl md:hidden">
-
-                    <div className="flex flex-col gap-2">
-
-                        {/* Mobile Home */}
-                        <Link
-                            href="/"
-                            onClick={closeMenus}
-                            className="rounded-lg px-4 py-3 text-sm text-slate-200 transition hover:bg-white/5 hover:text-blue-400"
-                        >
-                            Home
-                        </Link>
-
-
-                        {/* ================= MOBILE ABOUT ================= */}
-                        <div>
-
-                            {/* About + Arrow */}
-                            <div className="flex items-center justify-between">
-
-                                <Link
-                                    href="/About"
-                                    onClick={closeMenus}
-                                    className="flex-1 rounded-lg px-4 py-3 text-sm text-slate-200 transition hover:bg-white/5 hover:text-blue-400"
-                                >
-                                    About
-                                </Link>
-
-                                <button
-                                    type="button"
-                                    onClick={() =>
-                                        setAboutOpen((prev) => !prev)
-                                    }
-                                    className="px-4 py-3 text-xs text-slate-400 transition hover:text-blue-400"
-                                    aria-label="Toggle About menu"
-                                    aria-expanded={aboutOpen}
-                                >
-                                    {aboutOpen ? "▲" : "▼"}
-                                </button>
-
-                            </div>
-
-
-                            {/* Mobile About Dropdown */}
-                            {aboutOpen && (
-                                <div className="ml-4 border-l border-white/10 pl-2">
-
-                                    <Link
-                                        href="/About/program"
-                                        onClick={closeMenus}
-                                        className="block rounded-lg px-4 py-3 text-sm text-slate-400 transition hover:bg-white/5 hover:text-blue-400"
-                                    >
-                                        About the Program
-                                    </Link>
-
-                                    <Link
-                                        href="/About/objective"
-                                        onClick={closeMenus}
-                                        className="block rounded-lg px-4 py-3 text-sm text-slate-400 transition hover:bg-white/5 hover:text-blue-400"
-                                    >
-                                        Program Objectives
-                                    </Link>
-
-                                </div>
-                            )}
-
-                        </div>
-
-
-                        {/* Mobile Courses */}
-                        <Link
-                            href="/courses"
-                            onClick={closeMenus}
-                            className="rounded-lg px-4 py-3 text-sm text-slate-200 transition hover:bg-white/5 hover:text-blue-400"
-                        >
-                            Courses
-                        </Link>
-
-
-                        {/* Mobile Projects */}
-                        <Link
-                            href="/project"
-                            onClick={closeMenus}
-                            className="rounded-lg px-4 py-3 text-sm text-slate-200 transition hover:bg-white/5 hover:text-blue-400"
-                        >
-                            Projects
-                        </Link>
-
-
-                        {/* Mobile Contact */}
-                        <Link
-                            href="/news"
-                            onClick={closeMenus}
-                            className="rounded-lg px-4 py-3 text-sm text-slate-200 transition hover:bg-white/5 hover:text-blue-400"
-                        >
-                            News
-                        </Link>
-
-
-                        {/* Mobile Student Portal */}
-                        <button
-                            className="mt-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold transition hover:bg-blue-500"
-                        >
-                            Student Portal
-                        </button>
-
-                    </div>
-
-                </div>
+            {mobileAboutOpen && (
+              <div id="mobile-about-menu" className="ml-4 mt-1 space-y-1 border-l border-cyan-300/20 pl-4">
+                {ABOUT_LINKS.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={`block rounded-lg px-3 py-2.5 text-sm transition ${
+                      pathname === link.href ? "text-cyan-300" : "text-slate-400 hover:text-white"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
             )}
+          </div>
 
-        </nav>
-    );
+          {/* Rest of mobile links */}
+          {NAV_LINKS.slice(1).map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`rounded-lg px-4 py-3 text-sm font-medium transition ${
+                isActive(link.href) ? "bg-cyan-400/10 text-cyan-300" : "text-slate-200 hover:bg-white/5 hover:text-white"
+              }`}
+            >
+              {link.label}
+            </Link>
+          ))}
+
+          <Link
+            href="/contact"
+            className="btn-primary mt-2 justify-center text-sm"
+          >
+            Student Portal
+          </Link>
+        </div>
+      </div>
+    </nav>
+  );
 }

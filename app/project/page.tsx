@@ -21,16 +21,16 @@ export default function ProjectsPage() {
     );
 
     return (
-        <main className="min-h-screen bg-slate-50 px-6 py-16">
-            <div className="mx-auto max-w-7xl">
+        <main className="academic-page min-h-screen px-4 py-12 sm:px-6 sm:py-16 2xl:py-20">
+            <div className="wide-container-7xl mx-auto max-w-7xl">
 
                 {/* Page Header */}
-                <div className="mb-16 text-center">
+                <div className="mb-12 text-center sm:mb-16">
                     <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-blue-600">
                         Student & Department Work
                     </p>
 
-                    <h1 className="text-4xl font-bold text-slate-900 md:text-5xl">
+                    <h1 className="text-3xl font-bold text-slate-900 sm:text-4xl md:text-5xl">
                         Mechatronics Projects
                     </h1>
 
@@ -41,7 +41,7 @@ export default function ProjectsPage() {
                 </div>
 
                 {/* Projects by Year */}
-                <div className="space-y-20">
+                <div className="space-y-14 sm:space-y-20">
 
                     {years.map((year) => (
                         <section key={year}>
@@ -70,12 +70,12 @@ export default function ProjectsPage() {
                             <div className="mb-8 h-px bg-slate-200" />
 
                             {/* Project Cards */}
-                            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                            <div className="grid gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3 2xl:gap-8">
 
                                 {projectsByYear[year].map((project) => (
                                     <div
                                         key={project.id}
-                                        className="group overflow-hidden rounded-2xl bg-white shadow-md transition duration-300 hover:-translate-y-2 hover:shadow-2xl"
+                                        className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-2xl"
                                     >
 
                                         {/* Project Image */}

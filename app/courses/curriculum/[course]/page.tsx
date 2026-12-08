@@ -102,14 +102,14 @@ export default async function CourseDetailPage({
   const evaluation = lines(detail?.Evaluation);
 
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900">
+    <main className="academic-page min-h-screen text-slate-900">
       {/* =====================================================
           HERO
       ====================================================== */}
       <section className="relative overflow-hidden border-b border-slate-200 bg-white">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(6,182,212,.10),transparent_35%),radial-gradient(circle_at_85%_20%,rgba(99,102,241,.08),transparent_35%)]" />
 
-        <div className="relative mx-auto max-w-6xl px-6 py-16 lg:px-8">
+        <div className="wide-container-6xl relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <Link
             href="/courses/curriculum"
             className="text-sm font-semibold text-cyan-600 hover:text-cyan-700"
@@ -131,7 +131,7 @@ export default async function CourseDetailPage({
             </span>
           </div>
 
-          <h1 className="mt-5 max-w-4xl text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">
+          <h1 className="mt-5 max-w-4xl text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
             {course.title}
           </h1>
 
@@ -160,7 +160,7 @@ export default async function CourseDetailPage({
       {/* =====================================================
           CONTENT
       ====================================================== */}
-      <section className="mx-auto max-w-6xl px-6 py-12 lg:px-8">
+      <section className="wide-container-6xl mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
         {!detail ? (
           <div className="rounded-3xl border border-amber-200 bg-amber-50 p-6 text-amber-800">
             <h2 className="text-xl font-bold">
@@ -310,7 +310,7 @@ function Stat({
   value: string;
 }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 shadow-sm">
+    <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
       <span className="block text-xs uppercase tracking-wider text-slate-400">
         {label}
       </span>
@@ -334,7 +334,7 @@ function Section({
   children?: ReactNode;
 }) {
   return (
-    <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-lg shadow-slate-200/40">
+    <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:rounded-3xl sm:p-6">
       <h2 className="text-xl font-bold text-cyan-700">
         {title}
       </h2>
@@ -370,7 +370,7 @@ function ListSection({
     : fallbackItems;
 
   return (
-    <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-lg shadow-slate-200/40">
+    <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:rounded-3xl sm:p-6">
       <h2 className="text-xl font-bold text-cyan-700">
         {title}
       </h2>

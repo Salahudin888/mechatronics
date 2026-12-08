@@ -1,51 +1,93 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { createPortal } from "react-dom";
+import { useEffect, useState } from "react";
 
 export default function Courses() {
     const [openModule, setOpenModule] = useState<string | null>(null);
+
+    useEffect(() => {
+        const cards = document.querySelectorAll<HTMLElement>(".scroll-fade-up");
+
+        if (!("IntersectionObserver" in window)) {
+            cards.forEach((card) => card.classList.add("is-visible"));
+            return;
+        }
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+        );
+
+        cards.forEach((card) => {
+            card.classList.add("scroll-fade-up-ready");
+            observer.observe(card);
+        });
+
+        return () => observer.disconnect();
+    }, []);
+
+    useEffect(() => {
+        if (!openModule) return;
+
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+
+        return () => {
+            document.body.style.overflow = previousOverflow;
+        };
+    }, [openModule]);
 
     const modules = [
         {
             title: "General Sciences & Basic Engineering",
             description:
-                "Mathematics, physics, engineering fundamentals, drawing, workshop technology and computing.",
+                "Mathematics, physics, engineering fundamentals, technical drawing, workshop technology, and computing.",
             icon: "📐",
             courses: [
-                "Mathematics",
-                "Physics",
+                "Mathematics for Natural Sciences",
+                "General Physics",
+                "Applied Mathematics",
+                "Probability and Statistics",
                 "Engineering Drawing",
                 "Workshop Technology",
-                "Engineering Fundamentals",
             ],
         },
 
         {
-            title: "Computer Software & IT",
+            title: "Computing & Information Technology",
             description:
-                "Programming, MATLAB, algorithms, databases, simulation, CAD/CAM and industrial networks.",
+                "Programming, MATLAB, algorithms, databases, simulation, CAD/CAM, and industrial networks.",
             icon: "💻",
             courses: [
-                "Programming",
-                "MATLAB",
-                "Algorithms",
-                "Database Systems",
-                "CAD/CAM",
-                "Industrial Networks",
+                "Computer Programming",
+                "Object Oriented Programming with Python",
+                "Algorithm and Data Structure",
+                "Numerical Methods & Analysis with Matlab for Engineers",
+                "Principles of CAE (CAD/CAM)",
+                "Data Communication and Computer Networks",
             ],
         },
 
         {
             title: "Mechanics",
             description:
-                "Engineering mechanics, strength of materials, thermodynamics, fluid mechanics and machine elements.",
+                "Engineering mechanics, strength of materials, thermodynamics, fluid mechanics, and machine elements.",
             icon: "⚙️",
             courses: [
-                "Engineering Mechanics",
+                "Engineering Mechanics I - Statics",
+                "Engineering Mechanics II - Dynamics",
                 "Strength of Materials",
-                "Thermodynamics",
-                "Fluid Mechanics",
+                "Applied Thermodynamics",
+                "Mechanics of Machinery",
                 "Machine Elements",
             ],
         },
@@ -53,61 +95,66 @@ export default function Courses() {
         {
             title: "Electronics",
             description:
-                "Electrical circuits, analog and digital electronics, power electronics, sensors and embedded systems.",
+                "Electrical circuits, analog and digital electronics, power electronics, sensors, and embedded systems.",
             icon: "⚡",
             courses: [
-                "Electrical Circuits",
-                "Analog Electronics",
-                "Digital Electronics",
-                "Power Electronics",
-                "Sensors",
-                "Embedded Systems",
+                "Basic Electricity & Electronics",
+                "Analog and Digital Electronics",
+                "Electrical Engineering Laboratory",
+                "Electrical Machines and Drives",
+                "Instrumentation and Measurement",
+                "Sensor and Actuator",
+                "Industrial Power Electronics & Applications",
             ],
         },
 
         {
             title: "Control & Robotics",
             description:
-                "Control systems, PLC, SCADA, robotics, pneumatics, hydraulics and machine vision.",
+                "Control systems, PLCs, SCADA, robotics, pneumatics, hydraulics, and machine vision.",
             icon: "🤖",
             courses: [
-                "Control Systems",
-                "PLC",
-                "SCADA",
+                "Regulation and Control System",
+                "PLC and SCADA Control System",
                 "Introduction to Robotics",
-                "Pneumatics and Hydraulics",
-                "Machine Vision",
+                "Applied Pneumatics and Hydraulics",
+                "Signal and Systems",
             ],
         },
 
         {
             title: "Mechatronics Integration",
             description:
-                "System design, embedded systems, simulation, smart manufacturing, internship and thesis projects.",
+                "System design, embedded systems, simulation, smart manufacturing, industrial internship, and a thesis project.",
             icon: "🔧",
             courses: [
                 "Mechatronics System Design",
-                "Applied Embedded Systems",
-                "System Simulation",
-                "Smart Manufacturing",
+                "Applied Embedded System",
+                "Introduction to Digital Manufacturing and Smart Production",
+                "Mechatronics System Design Project",
                 "Industrial Internship",
                 "Bachelor Thesis",
+                "Mechatronics Lab-I",
+                "Mechatronics Lab II",
+                "Mechatronics Lab-III",
+                "Mechatronics Lab IV",
+                "Mechatronics Lab V",
             ],
         },
     ];
 
     return (
-        <main className="min-h-screen bg-slate-50 text-slate-900">
+        <main className="academic-page min-h-screen text-slate-900">
 
             {/* ================= HEADER ================= */}
-            <section className="bg-gradient-to-br from-white via-blue-50 to-slate-100 px-6 py-20">
-                <div className="mx-auto max-w-6xl text-center">
+            <section className="bg-gradient-to-br from-white via-blue-50 to-slate-100 px-4 py-14 sm:px-6 sm:py-20">
+                <div className="wide-container-6xl mx-auto max-w-6xl text-center">
 
                     <p className="text-sm font-semibold uppercase tracking-widest text-blue-600">
                         Academic Program
                     </p>
 
-                    <h1 className="mt-4 text-4xl font-bold md:text-6xl">
+                    <h1 className="mt-4 text-3xl font-bold leading-tight sm:text-4xl md:text-6xl">
                         Mechatronics Courses
                     </h1>
 
@@ -120,8 +167,8 @@ export default function Courses() {
             </section>
 
             {/* ================= PROGRAM OVERVIEW ================= */}
-            <section className="px-6 py-16">
-                <div className="mx-auto max-w-6xl">
+            <section className="px-4 py-12 sm:px-6 sm:py-16 2xl:py-20">
+                <div className="wide-container-6xl mx-auto max-w-6xl">
 
                     <div className="mb-12">
                         <h2 className="text-3xl font-bold">
@@ -191,13 +238,13 @@ export default function Courses() {
                             Academic Areas
                         </h2>
 
-                        <div className="grid items-start gap-6 md:grid-cols-2">
+                        <div className="grid items-start gap-6 md:grid-cols-2 2xl:grid-cols-3 2xl:gap-8">
 
                             {modules.map((module) => (
 
                                 <div
                                     key={module.title}
-                                    className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+                                    className="scroll-fade-up rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
                                 >
 
                                     {/* Icon */}
@@ -247,16 +294,16 @@ export default function Courses() {
           COURSE MODAL
       ===================================================== */}
 
-            {openModule && (
+            {openModule && typeof document !== "undefined" && createPortal((
 
                 <div
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-6 backdrop-blur-md"
+                    className="fixed inset-0 z-[200] flex items-center justify-center overflow-y-auto bg-slate-900/60 p-4 backdrop-blur-md sm:p-6"
                     onClick={() => setOpenModule(null)}
                 >
 
                     {/* Modal Card */}
                     <div
-                        className="relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-white/60 bg-white/95 p-8 shadow-2xl backdrop-blur-xl"
+                        className="relative max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-white/10 bg-white/95 p-5 shadow-2xl backdrop-blur-xl sm:p-8"
                         onClick={(event) => event.stopPropagation()}
                     >
 
@@ -326,7 +373,7 @@ export default function Courses() {
 
                 </div>
 
-            )}
+            ), document.body)}
 
         </main>
     );

@@ -8,6 +8,16 @@ export type StaffMember = {
   image: string;
 };
 
+/*
+  Available staff photos in /public/staff/:
+    ha.jpg  → Habtu Beyene
+    ts.jpg  → Tsadiku Ayekegn
+    ya.jpg  → Yasin Mohammed
+    se.jpg  → Selehadin Murad
+
+  Staff members without a dedicated photo use the closest
+  available image as a placeholder until real photos are added.
+*/
 export const staff: StaffMember[] = [
   {
     id: 1,
@@ -16,9 +26,8 @@ export const staff: StaffMember[] = [
     specialization: "Mechatronics Engineering",
     email: "teacher1@wku.edu.et",
     phone: "+251 9XX XXX XXX",
-    image: "/staff/teacher1.jpg",
+    image: "/staff/h.jpg", // placeholder — replace when photo is available
   },
-
   {
     id: 2,
     name: "Solomon Dargie",
@@ -26,9 +35,8 @@ export const staff: StaffMember[] = [
     specialization: "Mechatronics Engineering",
     email: "teacher3@wku.edu.et",
     phone: "+251 9XX XXX XXX",
-    image: "/staff/teacher3.jpg",
+    image: "/staff/t.jpg", // placeholder — replace when photo is available
   },
-
   {
     id: 3,
     name: "Habtu Beyene",
@@ -38,7 +46,6 @@ export const staff: StaffMember[] = [
     phone: "+251 9XX XXX XXX",
     image: "/staff/ha.jpg",
   },
-
   {
     id: 4,
     name: "Tariku Bewuket",
@@ -46,9 +53,8 @@ export const staff: StaffMember[] = [
     specialization: "Mechatronics Engineering",
     email: "teacher5@wku.edu.et",
     phone: "+251 9XX XXX XXX",
-    image: "/staff/teacher5.jpg",
+    image: "/staff/y.jpg", // placeholder — replace when photo is available
   },
-
   {
     id: 5,
     name: "Tsadiku Ayekegn",
@@ -63,40 +69,35 @@ export const staff: StaffMember[] = [
     name: "Fantahun Admas",
     position: "Lecturer",
     specialization: "Mechatronics Engineering",
-    email: "teacher6@wku.edu.et",
+    email: "fantahun@wku.edu.et",
     phone: "+251 9XX XXX XXX",
-    image: "/staff/teacher6.jpg",
+    image: "/staff/h.jpg", // placeholder — replace when photo is available
   },
   {
     id: 7,
     name: "Yasin Mohammed",
     position: "Technical Assistant",
     specialization: "Mechatronics Engineering",
-    email: "teacher6@wku.edu.et",
+    email: "yasin@wku.edu.et",
     phone: "+251 9XX XXX XXX",
     image: "/staff/ya.jpg",
   },
   {
     id: 8,
-    name: "kalkidan",
+    name: "Kalkidan",
     position: "Technical Assistant",
     specialization: "Mechatronics Engineering",
-    email: "teacher6@wku.edu.et",
+    email: "kalkidan@wku.edu.et",
     phone: "+251 9XX XXX XXX",
-    image: "/staff/teacher6.jpg",
+    image: "/staff/t.jpg", // placeholder — replace when photo is available
   },
   {
     id: 9,
     name: "Selehadin Murad",
     position: "Technical Assistant",
-    specialization: "SoftWare Engineering",
-    email: "teacher6@wku.edu.et",
+    specialization: "Software Engineering",
+    email: "selehadin@wku.edu.et",
     phone: "+251 9XX XXX XXX",
     image: "/staff/se.jpg",
   },
-
-
-
-
-
 ];
