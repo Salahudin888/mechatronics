@@ -23,7 +23,7 @@ export const staff: StaffMember[] = [
     name: "Dr. Tesfaye Kebede",
     position: "Head of Department",
     specialization: "Mechatronics Engineering",
-    email: "teacher1@wku.edu.et",
+    email: "tesfaye@wku.edu.et",
     phone: "+251 9XX XXX XXX",
     image: "",
   },
