@@ -219,12 +219,7 @@ export default function Navbar() {
         </ul>
 
         {/* ─── Desktop CTA ────────────────────────────────── */}
-        <Link
-          href="/contact"
-          className="btn-primary hidden shrink-0 px-4 py-2.5 text-sm xl:inline-flex"
-        >
-          Student Portal
-        </Link>
+        
 
         {/* ─── Mobile Hamburger ───────────────────────────── */}
         <button
@@ -322,12 +317,7 @@ export default function Navbar() {
             </Link>
           ))}
 
-          <Link
-            href="/contact"
-            className="btn-primary mt-2 justify-center text-sm"
-          >
-            Student Portal
-          </Link>
+         
         </div>
       </div>
     </nav>
