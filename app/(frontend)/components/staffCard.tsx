@@ -1,5 +1,13 @@
 import Image from "next/image";
-import { StaffMember } from "@/app/(frontend)/data/staff";
+
+type StaffMember = {
+  name: string;
+  position: string;
+  specialization?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  image?: string | null;
+};
 
 type StaffCardProps = {
   member: StaffMember;
