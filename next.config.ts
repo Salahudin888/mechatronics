@@ -1,9 +1,12 @@
 import type { NextConfig } from "next";
+// Import Payload's Next.js integration
+import { withPayload } from "@payloadcms/next/withPayload";
 
 const nextConfig: NextConfig = {
   /* config options here */
-   allowedDevOrigins: ["192.168.1.91"],
+
    devIndicators: false,
 };
 
-export default nextConfig;
+// Wrap the existing Next.js configuration with Payload
+export default withPayload(nextConfig);
