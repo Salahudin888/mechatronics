@@ -3,6 +3,7 @@ import config from "@payload-config";
 import { getPayload } from "payload";
 import type { Metadata } from "next";
 
+export const dynamic = 'force-dynamic';
 
 
 // Define the structure of a staff profile returned by Payload
