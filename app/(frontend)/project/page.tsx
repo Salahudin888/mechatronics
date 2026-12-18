@@ -2,6 +2,8 @@
 import config from "@payload-config";
 import { getPayload } from "payload";
 
+export const dynamic = 'force-dynamic';
+
 // Describe uploaded media returned by Payload
 type ProjectMedia = {
     url: string;
