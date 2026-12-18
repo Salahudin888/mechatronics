@@ -9,9 +9,27 @@ import { Media } from './collection/media'
 import { Staff } from './collection/staff'
 import { Courses } from './collection/Course'
 import { Projects } from './collection/Projects'
-
+import { s3Storage } from '@payloadcms/storage-s3'
 
 export default buildConfig({
+ plugins: [
+  s3Storage({
+    collections: {
+      media:  {
+    disableLocalStorage: true,
+  },
+    },
+    bucket: process.env.S3_BUCKET!,
+    config: {
+      endpoint: process.env.AWS_ENDPOINT_URL_S3,
+      region: process.env.AWS_REGION,
+      credentials: {
+        accessKeyId: process.env.AWS_ACCESS_KEY_ID!,
+        secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY!,
+      },
+    },
+  }),
+],
   // Connect the admin panel to the users collection
   admin: {
     user: 'users',
